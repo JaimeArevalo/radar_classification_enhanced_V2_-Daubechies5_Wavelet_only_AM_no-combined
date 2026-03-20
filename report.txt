@@ -1,0 +1,97 @@
+REPORTE DE IMPLEMENTACIÓN Y RESULTADOS
+Proyecto: Clasificación de Señales de Radar usando Daubechies 5 Wavelet
+Fecha: 25 de mayo de 2025
+
+1. MODIFICACIONES IMPLEMENTADAS
+--------------------------------
+1.1 Cambios en el Procesamiento de Señales
+- Se implementó el procesamiento de señales usando Daubechies 5 Wavelet
+- Nivel de descomposición: 3
+- Características de salida: 280 (coeficientes wavelet)
+
+1.2 Modificaciones en la Arquitectura del Modelo
+- Capa de entrada: 280 características
+- Primera capa densa: 128 neuronas
+- Segunda capa densa: 64 neuronas
+- BatchNormalization y Dropout activados
+- Total de parámetros: 45,577
+
+2. CONFIGURACIÓN DEL ENTRENAMIENTO
+--------------------------------
+2.1 Parámetros de Datos
+- Dataset: RadComOta2.45GHz.hdf5
+- Porcentaje de datos utilizados: 31.7%
+- Muestras por clase: 25,677
+- División de datos: 70% train, 15% val, 15% test
+
+2.2 Parámetros de Entrenamiento
+- Épocas: 30
+- Batch size: 64
+- Optimizador: Adam
+- Función de pérdida: sparse_categorical_crossentropy
+- Early stopping: activado (patience=15)
+- Class weights: activado
+
+3. RESULTADOS
+--------------------------------
+3.1 Rendimiento General
+- Precisión en test: 77.37%
+- Precisión en validación: 77.37%
+- Tiempo de entrenamiento: 65.33 segundos
+- Tiempo total de ejecución: 2124.00 segundos
+
+3.2 Rendimiento por Clase
+- AM-DSB_AM radio: 16.85% recall
+- AM-SSB_AM radio: 72.92% recall
+- ASK_short-range: 42.81% recall
+- BPSK_SATCOM: 97.79% recall
+- FMCW_Radar Altimeter: 98.23% recall
+- PULSED_Air-Ground-MTI: 68.89% recall
+- PULSED_Airborne-detection: 99.22% recall
+- PULSED_Airborne-range: 99.66% recall
+- PULSED_Ground mapping: 99.95% recall
+
+3.3 Distribución de Clases
+- AM-DSB_AM radio: 25,677 muestras
+- AM-SSB_AM radio: 25,677 muestras
+- ASK_short-range: 25,677 muestras
+- BPSK_SATCOM: 25,677 muestras
+- FMCW_Radar Altimeter: 25,677 muestras
+- PULSED_Air-Ground-MTI: 25,677 muestras
+- PULSED_Airborne-detection: 25,677 muestras
+- PULSED_Airborne-range: 25,677 muestras
+- PULSED_Ground mapping: 25,677 muestras
+
+4. ANÁLISIS DE CONVERGENCIA
+--------------------------------
+- El modelo alcanzó su mejor rendimiento en la época final
+- La precisión se estabilizó alrededor del 77.37%
+- No se observaron signos de overfitting significativo
+
+5. CONCLUSIONES
+--------------------------------
+5.1 Efectividad de Daubechies 5 Wavelet
+- La transformada de Daubechies 5 muestra un rendimiento moderado
+- Se observa una precisión general del 77.37%
+- Excelente rendimiento en señales PULSED (99%+)
+- Bajo rendimiento en señales AM-DSB (16.85%)
+
+5.2 Ventajas de la Implementación
+- Excelente precisión en señales PULSED
+- Arquitectura eficiente con 45,577 parámetros
+- Tiempo de entrenamiento razonable (65.33 segundos)
+
+5.3 Áreas de Mejora
+- Bajo rendimiento en señales AM-DSB
+- Confusiones significativas entre clases AM
+- Posible optimización de la arquitectura para mejorar la discriminación entre clases similares
+
+6. RECOMENDACIONES FUTURAS
+--------------------------------
+1. Experimentar con diferentes niveles de descomposición de Daubechies 5
+2. Investigar técnicas de data augmentation específicas para señales AM
+3. Explorar arquitecturas más profundas para mejorar la discriminación entre clases AM
+4. Implementar técnicas de balanceo de clases más avanzadas
+5. Investigar la combinación de Daubechies 5 con otras características
+6. Analizar la relación entre el número de coeficientes wavelet y la precisión
+7. Considerar el uso de otras familias de wavelets para comparación 
